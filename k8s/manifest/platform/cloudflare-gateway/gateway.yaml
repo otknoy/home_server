@@ -1,0 +1,27 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: GatewayClass
+metadata:
+  name: cloudflare
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  controllerName: github.com/pl4nty/cloudflare-kubernetes-gateway
+  parametersRef:
+    group: ""
+    kind: Secret
+    namespace: cloudflare-gateway
+    name: cloudflare-gateway-token
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: gateway
+  namespace: cloudflare-gateway
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  gatewayClassName: cloudflare
+  listeners:
+    - name: http
+      protocol: HTTP
+      port: 80

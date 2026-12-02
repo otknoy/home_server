@@ -3,6 +3,7 @@ kind: Kustomization
 
 resources:
   - ./cert-manager
+  - ./cloudflare-gateway
   - ./envoy-gateway
   - ./gateway
   - ./kube-system
