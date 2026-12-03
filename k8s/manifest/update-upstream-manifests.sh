@@ -15,36 +15,13 @@ update_yaml() {
   mv -- "$staging" "$destination"
 }
 
-update_archive_directory() {
-  local url=$1 destination=$2 strip_components=$3 staging
-  shift 3
-  staging=$(mktemp -d "$(dirname -- "$destination")/.upstream.XXXXXX")
-  if ! curl -fsSL "$url" |
-    tar -xzf - --strip-components="$strip_components" -C "$staging" --wildcards "$@"; then
-    rm -rf -- "$staging"
-    return 1
-  fi
-  if [[ -z $(find "$staging" -type f -print -quit) ]]; then
-    rm -rf -- "$staging"
-    return 1
-  fi
-  rm -rf -- "$destination"
-  mv -- "$staging" "$destination"
-}
-
 # Update these tags deliberately.
 # renovate: datasource=github-tags depName=argoproj/argo-cd versioning=semver
 ARGOCD_TAG=v3.6.3
-# renovate: datasource=github-releases depName=kubernetes/kube-state-metrics versioning=semver
-KUBE_STATE_METRICS_TAG=v2.20.0
 
 update_yaml "https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_TAG/manifests/install.yaml" \
   "$script_dir/bootstrap/argocd/upstream/install.yaml"
 
-update_archive_directory "https://github.com/kubernetes/kube-state-metrics/archive/refs/tags/$KUBE_STATE_METRICS_TAG.tar.gz" \
-  "$script_dir/platform/kube-system/kube-state-metrics/upstream/standard" 3 '*/examples/standard/*.yaml'
-
 find "$script_dir/bootstrap/argocd/upstream" \
-  "$script_dir/platform/kube-system/kube-state-metrics/upstream" \
   -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 |
   xargs -0 yamlfmt
