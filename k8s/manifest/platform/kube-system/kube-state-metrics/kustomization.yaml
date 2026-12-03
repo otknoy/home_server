@@ -3,4 +3,4 @@ kind: Kustomization
 namespace: kube-system
 
 resources:
-  - ./upstream/standard
+  - https://github.com/kubernetes/kube-state-metrics//examples/standard?ref=v2.20.0
