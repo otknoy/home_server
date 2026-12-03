@@ -75,12 +75,14 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
-        "/^k8s/manifest/update-upstream-manifests\\.sh$/"
+        "/^k8s/manifest/bootstrap/argocd/kustomization\\.yaml$/"
       ],
       "matchStrings": [
-        "# renovate: datasource=(?<datasource>[^\\s]+) depName=(?<depName>[^\\s]+)(?: versioning=(?<versioning>[^\\s]+))?(?: extractVersion=(?<extractVersion>[^\\s]+))?\\s+\\w+=(?<currentValue>[^\\s]+)"
+        "https://raw\\.githubusercontent\\.com/argoproj/argo-cd/(?<currentValue>[^/\\s]+)/manifests/install\\.yaml"
       ],
-      "versioningTemplate": "{{#if versioning}}{{{versioning}}}{{else}}semver{{/if}}"
+      "depNameTemplate": "argoproj/argo-cd",
+      "datasourceTemplate": "github-tags",
+      "versioningTemplate": "semver"
     },
     {
       "customType": "regex",
