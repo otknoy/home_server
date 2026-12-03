@@ -17,6 +17,12 @@
   },
   "packageRules": [
     {
+      "matchManagers": ["kustomize"],
+      "matchDatasources": ["github-tags"],
+      "matchPackageNames": ["kubernetes-sigs/nfs-subdir-external-provisioner"],
+      "versioning": "regex:^nfs-subdir-external-provisioner-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
+    },
+    {
       "matchPackageNames": ["ghcr.io/otknoy/roomctl"],
       "versioning": "regex:^(?<major>\\d{4})(?<minor>\\d{2})(?<patch>\\d{2})(?<build>\\d{6})$"
     }
