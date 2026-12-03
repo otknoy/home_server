@@ -77,4 +77,4 @@ kubectl get secret -n kube-system \
   -o yaml >/secure/path/sealed-secrets-key.yaml
 ```
 
-すべての世代を安全な場所へ保管し、鍵が追加されたら取り直します。upstreamマニフェストは`./manifest/update-upstream-manifests.sh`で更新します。
+すべての世代を安全な場所へ保管し、鍵が追加されたら取り直します。Sealed Secrets の配布マニフェストは GitHub Releases から直接取得し、参照先のバージョンは Renovate で更新します。

@@ -66,6 +66,18 @@
       ],
       "depNameTemplate": "github.com/google/yamlfmt",
       "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^k8s/manifest/platform/sealed-secrets/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/bitnami-labs/sealed-secrets/releases/download/(?<currentValue>[^/\\s]+)/controller\\.yaml"
+      ],
+      "depNameTemplate": "bitnami-labs/sealed-secrets",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
     }
   ]
 }
