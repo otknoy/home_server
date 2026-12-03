@@ -18,6 +18,12 @@
   "packageRules": [
     {
       "matchManagers": ["kustomize"],
+      "matchFileNames": ["k8s/manifest/platform/tailscale/kustomization.yaml"],
+      "matchPackageNames": ["tailscale/k8s-operator", "tailscale/tailscale"],
+      "enabled": false
+    },
+    {
+      "matchManagers": ["kustomize"],
       "matchDatasources": ["github-tags"],
       "matchPackageNames": ["kubernetes-sigs/nfs-subdir-external-provisioner"],
       "versioning": "regex:^nfs-subdir-external-provisioner-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)$"
@@ -28,6 +34,20 @@
     }
   ],
   "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Keep the Tailscale Operator manifest and both image overrides on the same version",
+      "managerFilePatterns": [
+        "/^k8s/manifest/platform/tailscale/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "https://raw\\.githubusercontent\\.com/tailscale/tailscale/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/cmd/k8s-operator/deploy/manifests/operator\\.yaml",
+        "- name: tailscale/(?:k8s-operator|tailscale)\\s+newTag: (?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "tailscale/k8s-operator",
+      "datasourceTemplate": "docker",
+      "versioningTemplate": "semver"
+    },
     {
       "customType": "regex",
       "managerFilePatterns": [

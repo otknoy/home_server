@@ -11,7 +11,7 @@ configurations:
   - ./image-transformer-config.yaml
 
 resources:
-  - ./upstream/operator.yaml
+  - https://raw.githubusercontent.com/tailscale/tailscale/v1.104.7/cmd/k8s-operator/deploy/manifests/operator.yaml
   - ./secrets
   - ./api-server-proxy-rbac.yaml
   - ./admin-rolebinding.yaml
