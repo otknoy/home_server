@@ -37,8 +37,6 @@ update_archive_directory() {
 ARGOCD_TAG=v3.6.3
 # renovate: datasource=github-tags depName=metallb/metallb versioning=semver
 METALLB_TAG=v0.16.2
-# renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets versioning=semver
-SEALED_SECRETS_TAG=v0.41.2
 # renovate: datasource=github-tags depName=kubernetes-sigs/nfs-subdir-external-provisioner versioning=semver extractVersion=^nfs-subdir-external-provisioner-(?<version>.*)$
 NFS_SUBDIR_EXTERNAL_PROVISIONER_TAG=nfs-subdir-external-provisioner-4.0.18
 # renovate: datasource=github-releases depName=kubernetes/kube-state-metrics versioning=semver
@@ -48,8 +46,6 @@ TAILSCALE_OPERATOR_TAG=v1.104.7
 
 update_yaml "https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_TAG/manifests/install.yaml" \
   "$script_dir/bootstrap/argocd/upstream/install.yaml"
-update_yaml "https://github.com/bitnami-labs/sealed-secrets/releases/download/$SEALED_SECRETS_TAG/controller.yaml" \
-  "$script_dir/platform/sealed-secrets/upstream/controller.yaml"
 update_yaml "https://raw.githubusercontent.com/tailscale/tailscale/$TAILSCALE_OPERATOR_TAG/cmd/k8s-operator/deploy/manifests/operator.yaml" \
   "$script_dir/platform/tailscale/upstream/operator.yaml"
 
@@ -70,7 +66,6 @@ update_archive_directory "https://github.com/kubernetes/kube-state-metrics/archi
 find "$script_dir/bootstrap/argocd/upstream" \
   "$script_dir/platform/metallb-system/upstream" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream" \
-  "$script_dir/platform/sealed-secrets/upstream" \
   "$script_dir/platform/nfs-provisioner/upstream" "$script_dir/platform/tailscale/upstream" \
   -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 |
   xargs -0 yamlfmt
