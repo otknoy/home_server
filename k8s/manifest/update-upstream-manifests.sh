@@ -35,8 +35,6 @@ update_archive_directory() {
 # Update these tags deliberately.
 # renovate: datasource=github-tags depName=argoproj/argo-cd versioning=semver
 ARGOCD_TAG=v3.6.3
-# renovate: datasource=github-tags depName=kubernetes-sigs/nfs-subdir-external-provisioner versioning=semver extractVersion=^nfs-subdir-external-provisioner-(?<version>.*)$
-NFS_SUBDIR_EXTERNAL_PROVISIONER_TAG=nfs-subdir-external-provisioner-4.0.18
 # renovate: datasource=github-releases depName=kubernetes/kube-state-metrics versioning=semver
 KUBE_STATE_METRICS_TAG=v2.20.0
 # renovate: datasource=docker depName=tailscale/k8s-operator versioning=semver
@@ -47,14 +45,11 @@ update_yaml "https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_TAG/mani
 update_yaml "https://raw.githubusercontent.com/tailscale/tailscale/$TAILSCALE_OPERATOR_TAG/cmd/k8s-operator/deploy/manifests/operator.yaml" \
   "$script_dir/platform/tailscale/upstream/operator.yaml"
 
-update_archive_directory "https://github.com/kubernetes-sigs/nfs-subdir-external-provisioner/archive/refs/tags/$NFS_SUBDIR_EXTERNAL_PROVISIONER_TAG.tar.gz" \
-  "$script_dir/platform/nfs-provisioner/upstream/deploy" 2 '*/deploy/*'
-
 update_archive_directory "https://github.com/kubernetes/kube-state-metrics/archive/refs/tags/$KUBE_STATE_METRICS_TAG.tar.gz" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream/standard" 3 '*/examples/standard/*.yaml'
 
 find "$script_dir/bootstrap/argocd/upstream" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream" \
-  "$script_dir/platform/nfs-provisioner/upstream" "$script_dir/platform/tailscale/upstream" \
+  "$script_dir/platform/tailscale/upstream" \
   -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 |
   xargs -0 yamlfmt
