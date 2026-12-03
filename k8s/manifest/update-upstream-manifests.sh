@@ -35,8 +35,6 @@ update_archive_directory() {
 # Update these tags deliberately.
 # renovate: datasource=github-tags depName=argoproj/argo-cd versioning=semver
 ARGOCD_TAG=v3.6.3
-# renovate: datasource=github-releases depName=cert-manager/cert-manager versioning=semver
-CERT_MANAGER_TAG=v1.21.3
 # renovate: datasource=github-tags depName=metallb/metallb versioning=semver
 METALLB_TAG=v0.16.2
 # renovate: datasource=github-releases depName=bitnami-labs/sealed-secrets versioning=semver
@@ -50,8 +48,6 @@ TAILSCALE_OPERATOR_TAG=v1.104.7
 
 update_yaml "https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_TAG/manifests/install.yaml" \
   "$script_dir/bootstrap/argocd/upstream/install.yaml"
-update_yaml "https://github.com/cert-manager/cert-manager/releases/download/$CERT_MANAGER_TAG/cert-manager.yaml" \
-  "$script_dir/platform/cert-manager/upstream/cert-manager.yaml"
 update_yaml "https://github.com/bitnami-labs/sealed-secrets/releases/download/$SEALED_SECRETS_TAG/controller.yaml" \
   "$script_dir/platform/sealed-secrets/upstream/controller.yaml"
 update_yaml "https://raw.githubusercontent.com/tailscale/tailscale/$TAILSCALE_OPERATOR_TAG/cmd/k8s-operator/deploy/manifests/operator.yaml" \
@@ -71,7 +67,7 @@ update_archive_directory "https://github.com/kubernetes-sigs/nfs-subdir-external
 update_archive_directory "https://github.com/kubernetes/kube-state-metrics/archive/refs/tags/$KUBE_STATE_METRICS_TAG.tar.gz" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream/standard" 3 '*/examples/standard/*.yaml'
 
-find "$script_dir/bootstrap/argocd/upstream" "$script_dir/platform/cert-manager/upstream" \
+find "$script_dir/bootstrap/argocd/upstream" \
   "$script_dir/platform/metallb-system/upstream" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream" \
   "$script_dir/platform/sealed-secrets/upstream" \

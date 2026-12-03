@@ -25,6 +25,18 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/^k8s/manifest/platform/cert-manager/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/cert-manager/cert-manager/releases/download/(?<currentValue>[^/\\s]+)/cert-manager\\.yaml"
+      ],
+      "depNameTemplate": "cert-manager/cert-manager",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/^k8s/manifest/platform/envoy-gateway/kustomization\\.yaml$/"
       ],
       "matchStrings": [
