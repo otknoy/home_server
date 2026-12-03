@@ -25,6 +25,18 @@
     {
       "customType": "regex",
       "managerFilePatterns": [
+        "/^k8s/manifest/platform/envoy-gateway/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "https://github\\.com/envoyproxy/gateway/releases/download/(?<currentValue>[^/\\s]+)/install\\.yaml"
+      ],
+      "depNameTemplate": "envoyproxy/gateway",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
         "/^k8s/manifest/update-upstream-manifests\\.sh$/"
       ],
       "matchStrings": [
