@@ -37,19 +37,14 @@ update_archive_directory() {
 ARGOCD_TAG=v3.6.3
 # renovate: datasource=github-releases depName=kubernetes/kube-state-metrics versioning=semver
 KUBE_STATE_METRICS_TAG=v2.20.0
-# renovate: datasource=docker depName=tailscale/k8s-operator versioning=semver
-TAILSCALE_OPERATOR_TAG=v1.104.7
 
 update_yaml "https://raw.githubusercontent.com/argoproj/argo-cd/$ARGOCD_TAG/manifests/install.yaml" \
   "$script_dir/bootstrap/argocd/upstream/install.yaml"
-update_yaml "https://raw.githubusercontent.com/tailscale/tailscale/$TAILSCALE_OPERATOR_TAG/cmd/k8s-operator/deploy/manifests/operator.yaml" \
-  "$script_dir/platform/tailscale/upstream/operator.yaml"
 
 update_archive_directory "https://github.com/kubernetes/kube-state-metrics/archive/refs/tags/$KUBE_STATE_METRICS_TAG.tar.gz" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream/standard" 3 '*/examples/standard/*.yaml'
 
 find "$script_dir/bootstrap/argocd/upstream" \
   "$script_dir/platform/kube-system/kube-state-metrics/upstream" \
-  "$script_dir/platform/tailscale/upstream" \
   -type f \( -name '*.yaml' -o -name '*.yml' \) -print0 |
   xargs -0 yamlfmt
