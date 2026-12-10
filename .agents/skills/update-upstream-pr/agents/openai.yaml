@@ -1,4 +1,0 @@
-interface:
-  display_name: "upstream 更新 PR"
-  short_description: "取得元更新 PR でマニフェストを再生成・検証してマージする"
-  default_prompt: "$update-upstream-pr を使って upstream 更新 PR を探し、選択した PR でマニフェストを再生成・検証してマージしてください。"
