@@ -3,15 +3,15 @@ kind: Kustomization
 
 images:
   - name: tailscale/k8s-operator
-    newTag: v1.106.4
+    newTag: v1.106.5
   - name: tailscale/tailscale
-    newTag: v1.106.4
+    newTag: v1.106.5
 
 configurations:
   - ./image-transformer-config.yaml
 
 resources:
-  - https://raw.githubusercontent.com/tailscale/tailscale/v1.106.4/cmd/k8s-operator/deploy/manifests/operator.yaml
+  - https://raw.githubusercontent.com/tailscale/tailscale/v1.106.5/cmd/k8s-operator/deploy/manifests/operator.yaml
   - ./secrets
   - ./api-server-proxy-rbac.yaml
   - ./admin-rolebinding.yaml
