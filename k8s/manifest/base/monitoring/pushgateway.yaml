@@ -28,7 +28,7 @@ spec:
               path: /-/ready
               port: 9091
           args:
-            - --web.external-url=http://otknoy-k8s/pushgateway/
+            - --web.external-url=https://pushgateway.internal.otknoy.com/
             - --web.route-prefix=/
           securityContext:
             readOnlyRootFilesystem: true

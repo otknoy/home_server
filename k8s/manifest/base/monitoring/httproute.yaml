@@ -9,56 +9,67 @@ spec:
   parentRefs:
     - name: home-server
       namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - grafana.internal.otknoy.com
   rules:
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /grafana
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      backendRefs:
+    - backendRefs:
         - name: grafana-svc
           port: 3000
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /prometheus
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      backendRefs:
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: prometheus
+  namespace: monitoring
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - name: home-server
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - prometheus.internal.otknoy.com
+  rules:
+    - backendRefs:
         - name: prometheus-svc
           port: 9090
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /alertmanager
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      backendRefs:
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: alertmanager
+  namespace: monitoring
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - name: home-server
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - alertmanager.internal.otknoy.com
+  rules:
+    - backendRefs:
         - name: alertmanager-svc
           port: 9093
-    - matches:
-        - path:
-            type: PathPrefix
-            value: /pushgateway
-      filters:
-        - type: URLRewrite
-          urlRewrite:
-            path:
-              type: ReplacePrefixMatch
-              replacePrefixMatch: /
-      backendRefs:
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: pushgateway
+  namespace: monitoring
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - name: home-server
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - pushgateway.internal.otknoy.com
+  rules:
+    - backendRefs:
         - name: pushgateway-svc
           port: 9091
