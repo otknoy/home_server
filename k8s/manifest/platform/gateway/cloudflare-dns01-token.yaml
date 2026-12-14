@@ -1,0 +1,12 @@
+apiVersion: bitnami.com/v1alpha1
+kind: SealedSecret
+metadata:
+  name: cloudflare-dns01-token
+  namespace: envoy-gateway-system
+spec:
+  encryptedData:
+    api-token: AgAANB0koMH4cI9SMCHhbutet30EXGmfHW91UjkH1t+UbvrhrWkfQO6NbGXzCUPHAIHClBn/keTM2YkthY34k+gRUWbWH/Cr5+Lg41wlGrn/yEfftYlX1T7XgwoC8TGp6F5+lHQpbHI0RVJqcHvAhvyMzuhX0rN5PjQ2vOyGdrNUeP9ai4imuY3DPLKIjzqzb1+x0LI29vOa3hGv6xeuJlUNJN95aYGCrKqnMvTRaSw/r3Yq7DheuoqNwq4Z4E3D3xu+xAMcqtMRPMWFI4gc9hT2xNpaOmeQ5RhtNtKRlGC0oJvlr5Sl+rOo2WV2QqrYLTfnC5JUJZH0+l+8Alg6aIDxKpK4/PXnz1VufuAMD5mPB088NfsK5osQ0P9DSY7g9t5/gdyc/RECibv0HMpPYpJHYjJrYj1A1bxjVCyIbrnq9mZynGQ9pANwTfe+mOEC5Kjw8fQQSiLowXvwS1yW3DXLBAq9Xqdynq9GObXngc4H1A5qY5cKdPc9XxThlDiymSfWF5eonbeREfPFe9YPgT62JfJIvQYpwPvYWFbq5XInUs2krzlMt4K5NU8tns4Zxvr0Qii0ohs7h4L751XK+4nosKhK0P2vWKqBo5pXgrfcx7Lay10JFmsWazHi7f7b/Kt9t2+2TeFMotVsGjdcRUTB0jyJJVri2U6vV9N8csjhNC1aHjJHnqq10kzNDPKaPM5+zRwuKr+Q/fWpOOt61VyIh4PL8qvOfgqyaIBYTuztuMZn7QM2xQAYWYxtK3HqgXtb4VFcUA==
+  template:
+    metadata:
+      name: cloudflare-dns01-token
+      namespace: envoy-gateway-system
