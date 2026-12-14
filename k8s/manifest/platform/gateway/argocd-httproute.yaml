@@ -1,0 +1,18 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: argocd
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  parentRefs:
+    - name: home-server
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - argocd.internal.otknoy.com
+  rules:
+    - backendRefs:
+        - name: argocd-server
+          port: 80

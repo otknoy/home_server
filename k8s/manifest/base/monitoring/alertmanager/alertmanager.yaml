@@ -20,7 +20,7 @@ spec:
           args:
             - --config.file=/etc/alertmanager/alertmanager.yml
             - --storage.path=/alertmanager
-            - --web.external-url=http://otknoy-k8s/alertmanager/
+            - --web.external-url=https://alertmanager.internal.otknoy.com/
             - --web.route-prefix=/
           ports:
             - containerPort: 9093

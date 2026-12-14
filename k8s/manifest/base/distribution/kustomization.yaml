@@ -17,4 +17,4 @@ configMapGenerator:
     literals:
       - SINGLE_REGISTRY=true
       - NGINX_PROXY_PASS=http://registry-service:5000
-      - REGISTRY_URL=https://my-registry.tailba37e.ts.net
+      - REGISTRY_URL=https://my-registry.internal.otknoy.com

@@ -121,32 +121,25 @@ spec:
 
 ---
 
-apiVersion: networking.k8s.io/v1
-kind: Ingress
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
 metadata:
-  name: registry-ingress
-  annotations:
-    tailscale.com/ingress-class: tailscale
+  name: registry
 spec:
-  ingressClassName: tailscale
-  tls:
-    - hosts:
-        - my-registry
+  parentRefs:
+    - name: home-server
+      namespace: envoy-gateway-system
+      sectionName: https
+  hostnames:
+    - my-registry.internal.otknoy.com
   rules:
-    - host: my-registry
-      http:
-        paths:
-          - path: /v2
-            pathType: Prefix
-            backend:
-              service:
-                name: registry-service
-                port:
-                  number: 5000
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: registry-ui-service
-                port:
-                  number: 80
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /v2
+      backendRefs:
+        - name: registry-service
+          port: 5000
+    - backendRefs:
+        - name: registry-ui-service
+          port: 80
