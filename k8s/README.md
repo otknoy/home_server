@@ -1,6 +1,6 @@
 # Kubernetes クラスタ運用
 
-`manifest/bootstrap/`は初期導入・復旧用です。導入後は専用Application `argocd`でArgo CD自身を管理し、手動で同期します。`manifest/platform/`と`manifest/base/`はArgo CDが自動同期します。SecretはSealed Secretsで管理し、平文や秘密鍵をリポジトリへ保存しません。
+`manifest/bootstrap/`は初期導入・復旧用です。導入後は専用Application `argocd`がArgo CD自身を自動同期します。`manifest/platform/`と`manifest/base/`もArgo CDが自動同期します。SecretはSealed Secretsで管理し、平文や秘密鍵をリポジトリへ保存しません。
 
 ## 初期セットアップ
 
@@ -27,9 +27,9 @@ kubectl apply -f manifest/bootstrap/applications/home-server.yaml
 
 ## Argo CD自身の更新・復旧
 
-Renovateが提案する配布マニフェストのタグ更新PRで差分を確認し、mainへマージします。その後、Argo CD UIでApplication `argocd`をRefreshし、差分を確認してSyncします。Pruneは選択しません。
+Renovateが提案する配布マニフェストのタグ更新PRで差分を確認し、mainへマージします。Application `argocd`が更新を自動同期するので、Argo CD UIで同期と正常性を確認します。
 
-Application `argocd`は自動同期・自動pruneを無効にし、削除連動のfinalizerを付けません。Applicationを削除する場合は非カスケード削除を選択します。CRDのannotationサイズ制限を避けるため、同期には`ServerSideApply=true`を設定しています。`argocd-secret`の`data`はArgo CDが管理するため、比較・同期の対象から除外します。
+Application `argocd`は自動同期を有効にし、自動pruneとself-healを無効にしています。手動で同期する場合はPruneを選択しません。削除連動のfinalizerは付けず、Applicationを削除する場合は非カスケード削除を選択します。CRDのannotationサイズ制限を避けるため、同期には`ServerSideApply=true`を設定しています。`argocd-secret`の`data`はArgo CDが管理するため、比較・同期の対象から除外します。
 
 Argo CDが停止して同期できない場合は、正常に動作していたリビジョンをcheckoutして手動で復旧します。初期導入と手動復旧では、`kubectl`を実行する環境から、指定タグの配布マニフェストを取得するためにGitHubへの接続が必要です。
 
