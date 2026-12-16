@@ -36,6 +36,23 @@
   "customManagers": [
     {
       "customType": "regex",
+      "managerFilePatterns": ["/^k8s\\/talos\\/Makefile$/"],
+      "matchStrings": ["(?:^|\\r?\\n)TALOS_VERSION[ \\t]*:=[ \\t]*(?<currentValue>v\\d+\\.\\d+\\.\\d+)(?:\\r?\\n|$)"],
+      "depNameTemplate": "siderolabs/talos",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^k8s\\/talos\\/Makefile$/"],
+      "matchStrings": ["(?:^|\\r?\\n)KUBERNETES_VERSION[ \\t]*:=[ \\t]*(?<currentValue>\\d+\\.\\d+\\.\\d+)(?:\\r?\\n|$)"],
+      "depNameTemplate": "kubernetes/kubernetes",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "semver",
+      "extractVersionTemplate": "^v(?<version>\\d+\\.\\d+\\.\\d+)$"
+    },
+    {
+      "customType": "regex",
       "description": "Keep the Tailscale Operator manifest and both image overrides on the same version",
       "managerFilePatterns": [
         "/^k8s/manifest/platform/tailscale/kustomization\\.yaml$/"
