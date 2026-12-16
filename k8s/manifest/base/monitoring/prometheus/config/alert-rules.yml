@@ -36,8 +36,8 @@ groups:
   - name: sample
     rules:
       - alert: NodeInstanceDown
-        expr: up{job='node'} == 0
-        for: 30s
+        expr: up{job=~"node-exporter|kubernetes-node-exporter"} == 0
+        for: 1m
 
   - name: room
     rules:
