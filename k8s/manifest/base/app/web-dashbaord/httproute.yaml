@@ -9,6 +9,8 @@ spec:
   parentRefs:
     - name: home-server
       namespace: envoy-gateway-system
+  hostnames:
+    - k8s.internal.otknoy.com
   rules:
     - matches:
         - path:
