@@ -29,7 +29,7 @@ kubectl apply -f manifest/bootstrap/applications/home-server.yaml
 
 Renovateが提案する配布マニフェストのタグ更新PRで差分を確認し、mainへマージします。Application `argocd`が更新を自動同期するので、Argo CD UIで同期と正常性を確認します。
 
-Application `argocd`は自動同期を有効にし、自動pruneとself-healを無効にしています。手動で同期する場合はPruneを選択しません。削除連動のfinalizerは付けず、Applicationを削除する場合は非カスケード削除を選択します。CRDのannotationサイズ制限を避けるため、同期には`ServerSideApply=true`を設定しています。`argocd-secret`の`data`はArgo CDが管理するため、比較・同期の対象から除外します。
+3つのApplicationは自動同期と自動pruneを有効にしています。`PruneLast=true`により、リソースの適用と正常性確認の後に削除します。CRDやPVCを構成から外す変更では、マージ前に削除対象と影響を確認します。Application `argocd`ではself-healを無効にしています。削除連動のfinalizerは付けず、Applicationを削除する場合は非カスケード削除を選択します。CRDのannotationサイズ制限を避けるため、同期には`ServerSideApply=true`を設定しています。`argocd-secret`の`data`はArgo CDが管理するため、比較・同期の対象から除外します。
 
 Argo CDが停止して同期できない場合は、正常に動作していたリビジョンをcheckoutして手動で復旧します。初期導入と手動復旧では、`kubectl`を実行する環境から、指定タグの配布マニフェストを取得するためにGitHubへの接続が必要です。
 

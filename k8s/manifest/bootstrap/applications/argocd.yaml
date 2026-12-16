@@ -22,9 +22,10 @@ spec:
   syncPolicy:
     automated:
       enabled: true
-      prune: false
+      prune: true
       selfHeal: false
     syncOptions:
       - ServerSideApply=true
       - DisableClientSideApplyMigration=true
       - RespectIgnoreDifferences=true
+      - PruneLast=true
