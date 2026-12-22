@@ -3,5 +3,5 @@ kind: Kustomization
 
 resources:
   - ./argocd.yaml
-  - ./home-server-platform.yaml
-  - ./home-server.yaml
+  - ./homelab-platform.yaml
+  - ./homelab.yaml
