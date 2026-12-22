@@ -1,6 +1,6 @@
 ---
 name: update-talos-k8s
-description: home_server 専用の Talos / Kubernetes 更新。互換性を調べて候補を提示し、ユーザーの選択後に Makefile を更新する。実クラスタ更新を依頼された場合は、正常性確認・PR 作成・CI 確認・マージまで行う。
+description: homelab 専用の Talos / Kubernetes 更新。互換性を調べて候補を提示し、ユーザーの選択後に Makefile を更新する。実クラスタ更新を依頼された場合は、正常性確認・PR 作成・CI 確認・マージまで行う。
 ---
 
 # Talos / Kubernetes の更新
