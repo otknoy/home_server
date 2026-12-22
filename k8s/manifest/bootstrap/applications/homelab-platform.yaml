@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: home-server-platform
+  name: homelab-platform
   namespace: argocd
 spec:
   project: default

@@ -17,10 +17,10 @@ kubectl rollout restart deployment/sealed-secrets-controller -n kube-system
 kubectl apply --server-side -k manifest/bootstrap/argocd
 kubectl wait --for=condition=Established crd/applications.argoproj.io --timeout=5m
 kubectl apply -f manifest/bootstrap/applications/argocd.yaml
-kubectl apply -f manifest/bootstrap/applications/home-server-platform.yaml
-kubectl wait --for=jsonpath='{.status.sync.status}'=Synced application/home-server-platform -n argocd --timeout=10m
-kubectl wait --for=jsonpath='{.status.health.status}'=Healthy application/home-server-platform -n argocd --timeout=10m
-kubectl apply -f manifest/bootstrap/applications/home-server.yaml
+kubectl apply -f manifest/bootstrap/applications/homelab-platform.yaml
+kubectl wait --for=jsonpath='{.status.sync.status}'=Synced application/homelab-platform -n argocd --timeout=10m
+kubectl wait --for=jsonpath='{.status.health.status}'=Healthy application/homelab-platform -n argocd --timeout=10m
+kubectl apply -f manifest/bootstrap/applications/homelab.yaml
 ```
 
 `manifest/platform`と`manifest/base`はArgo CDが同期するため、通常は手動で適用しません。
