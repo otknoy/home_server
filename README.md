@@ -1,4 +1,4 @@
-# home_server
+# homelab
 
 # requirements
 

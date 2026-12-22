@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://github.com/otknoy/home_server
+    repoURL: https://github.com/otknoy/homelab
     targetRevision: main
     path: k8s/manifest/bootstrap/argocd
   destination:
